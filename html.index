@@ -1,0 +1,4457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Obaid ur Rahman — Dentist & Website Designer</title>
+
+<meta name="description" content="Obaid ur Rahman — Dental Professional and Professional Website Designer & Developer. Two disciplines, one vision.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ============================================================
+   ROOT
+============================================================ */
+
+:root{
+  --black:#07080A;
+  --charcoal:#101216;
+  --graphite:#191c22;
+  --graphite-2:#23262e;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+
+  --white:#F3F5F8;
+  --grey:#8B92A0;
+  --grey-dim:#5B6270;
+
+  --cyan:#4CE0E8;
+  --cyan-soft:rgba(76,224,232,.14);
+
+  --violet:#8B7CFF;
+  --violet-soft:rgba(139,124,255,.14);
+
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+
+  --ease:cubic-bezier(.16,.84,.24,1);
+
+  --dur-fast:.35s;
+  --dur:.7s;
+  --dur-slow:1.1s;
+}
+
+
+/* ============================================================
+   RESET
+============================================================ */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+  background:none;
+  border:none;
+  color:inherit;
+}
+
+ul{
+  list-style:none;
+}
+
+input,
+textarea,
+select{
+  font-family:inherit;
+}
+
+::selection{
+  background:var(--cyan-soft);
+  color:var(--white);
+}
+
+
+/* ============================================================
+   ACCESSIBILITY
+============================================================ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+
+/* ============================================================
+   GENERAL
+============================================================ */
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--grey);
+}
+
+.gradient-text{
+  background:linear-gradient(120deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.container{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 6vw;
+}
+
+.section{
+  padding:min(14vw,140px) 0 min(10vw,100px);
+  position:relative;
+}
+
+.section-head{
+  max-width:640px;
+  margin-bottom:56px;
+}
+
+.section-head h2{
+  font-family:var(--font-display);
+  font-size:clamp(1.8rem,4vw,2.7rem);
+  font-weight:600;
+  margin-top:10px;
+  letter-spacing:-.01em;
+}
+
+.section-head p{
+  color:var(--grey);
+  margin-top:14px;
+  font-weight:300;
+  max-width:52ch;
+}
+
+
+/* ============================================================
+   REVEAL
+============================================================ */
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+
+}
+
+
+/* ============================================================
+   LOADER
+============================================================ */
+
+#loader{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+
+  background:var(--black);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+
+  gap:18px;
+
+  transition:
+    opacity .6s var(--ease),
+    visibility .6s var(--ease);
+}
+
+#loader.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.loader-mark{
+  width:46px;
+  height:46px;
+  position:relative;
+}
+
+.loader-mark svg{
+  width:100%;
+  height:100%;
+}
+
+.loader-mark path{
+  fill:none;
+  stroke:var(--cyan);
+  stroke-width:2.4;
+
+  stroke-dasharray:220;
+  stroke-dashoffset:220;
+
+  animation:draw 1.6s var(--ease) infinite;
+}
+
+@keyframes draw{
+
+  0%{
+    stroke-dashoffset:220;
+    stroke:var(--cyan);
+  }
+
+  50%{
+    stroke-dashoffset:0;
+    stroke:var(--violet);
+  }
+
+  100%{
+    stroke-dashoffset:-220;
+    stroke:var(--cyan);
+  }
+
+}
+
+.loader-label{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.2em;
+  color:var(--grey);
+  text-transform:uppercase;
+}
+
+
+/* ============================================================
+   BACKDROP
+============================================================ */
+
+.backdrop{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+
+  background:
+    radial-gradient(
+      60% 50% at 15% 10%,
+      rgba(76,224,232,.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      50% 45% at 85% 85%,
+      rgba(139,124,255,.07),
+      transparent 60%
+    ),
+    var(--black);
+}
+
+.backdrop::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+
+  background-size:64px 64px;
+
+  opacity:.25;
+
+  mask-image:
+    radial-gradient(
+      ellipse 80% 60% at 50% 20%,
+      black,
+      transparent 75%
+    );
+}
+
+
+/* ============================================================
+   LANDING
+============================================================ */
+
+#landing{
+  position:relative;
+  z-index:1;
+
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  padding:8vh 6vw 6vh;
+
+  text-align:center;
+}
+
+.landing-name{
+  font-family:var(--font-display);
+  font-weight:700;
+
+  font-size:clamp(2.4rem,7vw,4.6rem);
+
+  letter-spacing:-.02em;
+  line-height:1.05;
+}
+
+.landing-sub{
+  margin-top:16px;
+
+  font-family:var(--font-mono);
+
+  font-size:clamp(.78rem,1.4vw,.95rem);
+
+  letter-spacing:.14em;
+  text-transform:uppercase;
+
+  color:var(--grey);
+}
+
+.landing-sub .dot{
+  color:var(--grey-dim);
+  margin:0 10px;
+}
+
+.choice-grid{
+  margin-top:min(9vh,70px);
+
+  width:100%;
+  max-width:980px;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:22px;
+}
+
+.choice-card{
+  position:relative;
+  overflow:hidden;
+
+  border-radius:18px;
+  border:1px solid var(--line);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.03),
+      rgba(255,255,255,.01)
+    );
+
+  backdrop-filter:blur(6px);
+
+  padding:52px 34px 40px;
+
+  text-align:left;
+
+  transition:
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+
+  cursor:pointer;
+}
+
+.choice-card::before{
+  content:'';
+
+  position:absolute;
+  inset:-1px;
+
+  border-radius:18px;
+  padding:1px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--card-glow,var(--cyan)),
+      transparent 45%
+    );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+
+  opacity:0;
+
+  transition:
+    opacity var(--dur-fast) var(--ease);
+}
+
+.choice-card:hover::before,
+.choice-card:focus-visible::before{
+  opacity:1;
+}
+
+.choice-card[data-world="dental"]{
+  --card-glow:var(--cyan);
+}
+
+.choice-card[data-world="designer"]{
+  --card-glow:var(--violet);
+}
+
+.choice-card:hover,
+.choice-card:focus-visible{
+  transform:translateY(-6px);
+
+  box-shadow:
+    0 24px 60px -24px
+    var(--card-glow,rgba(0,0,0,.6));
+}
+
+.choice-icon{
+  width:52px;
+  height:52px;
+
+  margin-bottom:28px;
+
+  color:var(--card-glow);
+}
+
+.choice-icon svg{
+  width:100%;
+  height:100%;
+}
+
+.choice-card h3{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.5rem;
+}
+
+.choice-card .choice-tags{
+  margin-top:10px;
+
+  font-family:var(--font-mono);
+  font-size:.72rem;
+
+  letter-spacing:.08em;
+  color:var(--grey);
+
+  text-transform:uppercase;
+}
+
+.choice-enter{
+  margin-top:30px;
+
+  display:inline-flex;
+  align-items:center;
+
+  gap:10px;
+
+  font-family:var(--font-mono);
+  font-size:.76rem;
+
+  letter-spacing:.1em;
+  text-transform:uppercase;
+
+  color:var(--white);
+}
+
+.choice-enter .arrow{
+  width:22px;
+  height:1px;
+
+  background:var(--card-glow);
+
+  position:relative;
+
+  transition:
+    width var(--dur-fast) var(--ease);
+}
+
+.choice-enter .arrow::after{
+  content:'';
+
+  position:absolute;
+  right:0;
+  top:-3px;
+
+  width:7px;
+  height:7px;
+
+  border-top:1px solid var(--card-glow);
+  border-right:1px solid var(--card-glow);
+
+  transform:rotate(45deg);
+}
+
+.choice-card:hover .choice-enter .arrow{
+  width:34px;
+}
+
+.landing-foot{
+  margin-top:56px;
+
+  font-family:var(--font-mono);
+  font-size:.68rem;
+
+  letter-spacing:.14em;
+
+  color:var(--grey-dim);
+
+  text-transform:uppercase;
+}
+
+
+/* ============================================================
+   WORLD
+============================================================ */
+
+.world{
+  position:relative;
+  z-index:1;
+
+  display:none;
+
+  min-height:100vh;
+}
+
+body.show-dental #landing,
+body.show-designer #landing{
+  display:none;
+}
+
+body.show-dental #world-dental,
+body.show-designer #world-designer{
+  display:block;
+}
+
+body.transitioning{
+  overflow:hidden;
+}
+
+
+/* ============================================================
+   TRANSITION
+============================================================ */
+
+#transition-veil{
+  position:fixed;
+  inset:0;
+
+  z-index:9998;
+
+  background:var(--black);
+
+  transform:translateY(100%);
+
+  pointer-events:none;
+}
+
+body.transitioning #transition-veil{
+  animation:veil-sweep .9s var(--ease) forwards;
+}
+
+@keyframes veil-sweep{
+
+  0%{
+    transform:translateY(100%);
+  }
+
+  45%,
+  55%{
+    transform:translateY(0);
+  }
+
+  100%{
+    transform:translateY(-100%);
+  }
+
+}
+
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+.nav{
+  position:fixed;
+
+  top:22px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  z-index:500;
+
+  display:flex;
+  align-items:center;
+
+  gap:4px;
+
+  padding:8px 10px;
+
+  border-radius:999px;
+
+  border:1px solid var(--line);
+
+  background:rgba(10,11,13,.65);
+
+  backdrop-filter:
+    blur(14px)
+    saturate(140%);
+
+  max-width:92vw;
+}
+
+.nav-logo{
+  font-family:var(--font-mono);
+
+  font-size:.72rem;
+
+  letter-spacing:.08em;
+
+  padding:6px 12px;
+
+  color:var(--grey);
+
+  white-space:nowrap;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+
+.nav-links a{
+  font-size:.78rem;
+
+  padding:8px 12px;
+
+  border-radius:999px;
+
+  color:var(--grey);
+
+  transition:
+    color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.nav-links a:hover{
+  color:var(--white);
+  background:rgba(255,255,255,.06);
+}
+
+.nav-switch{
+  margin-left:6px;
+
+  display:inline-flex;
+  align-items:center;
+
+  gap:7px;
+
+  font-family:var(--font-mono);
+
+  font-size:.7rem;
+
+  letter-spacing:.06em;
+
+  text-transform:uppercase;
+
+  padding:8px 14px;
+
+  border-radius:999px;
+
+  border:1px solid var(--line-strong);
+
+  color:var(--white);
+
+  white-space:nowrap;
+
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+body.show-dental .nav-switch{
+  border-color:var(--cyan);
+}
+
+body.show-designer .nav-switch{
+  border-color:var(--violet);
+}
+
+.nav-switch:hover{
+  background:rgba(255,255,255,.06);
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+
+  padding:120px 0 60px;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+
+  gap:0;
+
+  align-items:center;
+
+  max-width:900px;
+}
+
+.hero-copy .eyebrow{
+  margin-bottom:16px;
+  display:block;
+}
+
+.hero-copy h1{
+  font-family:var(--font-display);
+
+  font-weight:700;
+
+  font-size:clamp(2rem,4.6vw,3.2rem);
+
+  letter-spacing:-.02em;
+
+  line-height:1.08;
+}
+
+.hero-copy .role-line{
+  margin-top:10px;
+
+  font-family:var(--font-mono);
+
+  font-size:.85rem;
+
+  letter-spacing:.06em;
+
+  color:var(--grey);
+}
+
+.hero-copy p.lede{
+  margin-top:22px;
+
+  max-width:56ch;
+
+  color:var(--grey);
+
+  font-weight:300;
+
+  font-size:1.02rem;
+}
+
+.hero-cta{
+  margin-top:32px;
+
+  display:flex;
+
+  gap:14px;
+
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+
+  gap:8px;
+
+  padding:14px 24px;
+
+  border-radius:10px;
+
+  font-size:.86rem;
+
+  font-weight:500;
+
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.btn-primary{
+  background:
+    linear-gradient(
+      120deg,
+      var(--cyan),
+      var(--violet)
+    );
+
+  color:#06070a;
+
+  font-weight:600;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 14px 34px -14px
+    var(--cyan-soft);
+}
+
+.btn-ghost{
+  border:1px solid var(--line-strong);
+
+  color:var(--white);
+}
+
+.btn-ghost:hover{
+  background:rgba(255,255,255,.05);
+
+  transform:translateY(-2px);
+}
+
+
+/* ============================================================
+   CARDS
+============================================================ */
+
+.grid-3{
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:20px;
+}
+
+.grid-2{
+  display:grid;
+
+  grid-template-columns:repeat(2,1fr);
+
+  gap:20px;
+}
+
+.card{
+  border-radius:16px;
+
+  border:1px solid var(--line);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.025),
+      rgba(255,255,255,.006)
+    );
+
+  padding:26px 24px;
+
+  transition:
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.card:hover{
+  transform:translateY(-4px);
+
+  border-color:var(--line-strong);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.01)
+    );
+}
+
+.card .card-icon{
+  width:34px;
+  height:34px;
+
+  margin-bottom:18px;
+
+  color:var(--accent,var(--cyan));
+}
+
+.card .card-icon svg{
+  width:100%;
+  height:100%;
+}
+
+.card h4{
+  font-family:var(--font-display);
+
+  font-size:1.05rem;
+
+  font-weight:600;
+}
+
+.card p{
+  color:var(--grey);
+
+  font-size:.88rem;
+
+  margin-top:8px;
+}
+
+.card .learn{
+  margin-top:16px;
+
+  display:inline-flex;
+  align-items:center;
+
+  gap:6px;
+
+  font-family:var(--font-mono);
+
+  font-size:.68rem;
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+  color:var(--accent,var(--cyan));
+}
+
+#world-dental{
+  --accent:var(--cyan);
+}
+
+#world-designer{
+  --accent:var(--violet);
+}
+
+
+/* ============================================================
+   TIMELINE
+============================================================ */
+
+.timeline{
+  position:relative;
+
+  padding-left:32px;
+}
+
+.timeline::before{
+  content:'';
+
+  position:absolute;
+
+  left:6px;
+  top:6px;
+  bottom:6px;
+
+  width:1px;
+
+  background:
+    linear-gradient(
+      var(--accent,var(--cyan)),
+      transparent
+    );
+
+  opacity:.4;
+}
+
+.timeline-item{
+  position:relative;
+
+  padding-bottom:38px;
+}
+
+.timeline-item:last-child{
+  padding-bottom:0;
+}
+
+.timeline-item::before{
+  content:'';
+
+  position:absolute;
+
+  left:-32px;
+  top:4px;
+
+  width:11px;
+  height:11px;
+
+  border-radius:50%;
+
+  background:var(--black);
+
+  border:2px solid var(--accent,var(--cyan));
+}
+
+.timeline-item .t-label{
+  font-family:var(--font-mono);
+
+  font-size:.7rem;
+
+  color:var(--accent,var(--cyan));
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+}
+
+.timeline-item h4{
+  font-family:var(--font-display);
+
+  font-size:1.15rem;
+
+  margin-top:8px;
+
+  font-weight:600;
+}
+
+.timeline-item .t-meta{
+  color:var(--grey-dim);
+
+  font-size:.82rem;
+
+  margin-top:2px;
+
+  font-family:var(--font-mono);
+}
+
+.timeline-item p{
+  color:var(--grey);
+
+  margin-top:10px;
+
+  font-size:.9rem;
+
+  max-width:60ch;
+}
+
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+
+.testimonial-track{
+  display:grid;
+
+  grid-template-columns:repeat(2,1fr);
+
+  gap:20px;
+}
+
+.testimonial{
+  border-radius:16px;
+
+  border:1px solid var(--line);
+
+  padding:28px 26px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.025),
+      rgba(255,255,255,.006)
+    );
+}
+
+.stars{
+  color:var(--accent,var(--cyan));
+
+  font-size:.85rem;
+
+  letter-spacing:2px;
+}
+
+.testimonial p{
+  margin-top:14px;
+
+  color:var(--white);
+
+  font-weight:300;
+
+  font-size:.94rem;
+}
+
+.testimonial .who{
+  margin-top:16px;
+
+  font-family:var(--font-mono);
+
+  font-size:.72rem;
+
+  color:var(--grey);
+
+  letter-spacing:.04em;
+}
+
+
+/* ============================================================
+   PORTFOLIO
+============================================================ */
+
+.filter-row{
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:30px;
+}
+
+.filter-pill{
+  font-family:var(--font-mono);
+
+  font-size:.7rem;
+
+  letter-spacing:.06em;
+
+  text-transform:uppercase;
+
+  padding:8px 16px;
+
+  border-radius:999px;
+
+  border:1px solid var(--line);
+
+  color:var(--grey);
+
+  transition:all var(--dur-fast) var(--ease);
+}
+
+.filter-pill.active,
+.filter-pill:hover{
+  color:var(--white);
+
+  border-color:var(--accent,var(--cyan));
+
+  background:rgba(255,255,255,.04);
+}
+
+.portfolio-grid{
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:20px;
+}
+
+.portfolio-project{
+  border-radius:16px;
+
+  border:1px solid var(--line);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.025),
+      rgba(255,255,255,.006)
+    );
+
+  padding:26px 24px;
+
+  transition:
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.portfolio-project:hover{
+  transform:translateY(-4px);
+
+  border-color:var(--line-strong);
+}
+
+.project-number{
+  font-family:var(--font-mono);
+
+  font-size:.68rem;
+
+  color:var(--accent,var(--violet));
+
+  letter-spacing:.1em;
+
+  text-transform:uppercase;
+}
+
+.portfolio-project h4{
+  font-family:var(--font-display);
+
+  font-size:1.08rem;
+
+  font-weight:600;
+
+  margin-top:12px;
+}
+
+.portfolio-project .tech{
+  margin-top:7px;
+
+  color:var(--grey-dim);
+
+  font-family:var(--font-mono);
+
+  font-size:.68rem;
+}
+
+.portfolio-project p{
+  color:var(--grey);
+
+  font-size:.84rem;
+
+  margin-top:10px;
+}
+
+.portfolio-project .view{
+  margin-top:16px;
+
+  display:inline-block;
+
+  font-family:var(--font-mono);
+
+  font-size:.68rem;
+
+  letter-spacing:.06em;
+
+  text-transform:uppercase;
+
+  color:var(--accent,var(--violet));
+}
+
+.portfolio-empty{
+  color:var(--grey);
+
+  padding:20px;
+
+  border:1px dashed var(--line-strong);
+
+  border-radius:12px;
+
+  grid-column:1/-1;
+}
+
+
+/* ============================================================
+   TECHNOLOGIES
+============================================================ */
+
+.tech-cloud{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:12px;
+}
+
+.tech-chip{
+  font-family:var(--font-mono);
+
+  font-size:.76rem;
+
+  letter-spacing:.04em;
+
+  padding:10px 16px;
+
+  border-radius:10px;
+
+  border:1px solid var(--line);
+
+  color:var(--grey);
+
+  transition:all var(--dur-fast) var(--ease);
+}
+
+.tech-chip:hover{
+  color:var(--white);
+
+  border-color:var(--accent,var(--cyan));
+
+  transform:translateY(-2px);
+}
+
+
+/* ============================================================
+   UNITY
+============================================================ */
+
+.unity{
+  padding:min(14vw,140px) 0;
+
+  text-align:center;
+
+  position:relative;
+
+  border-top:1px solid var(--line);
+
+  border-bottom:1px solid var(--line);
+}
+
+.unity .eyebrow{
+  justify-content:center;
+
+  display:flex;
+}
+
+.unity h2{
+  font-family:var(--font-display);
+
+  font-weight:600;
+
+  font-size:clamp(1.8rem,4.4vw,3rem);
+
+  margin-top:16px;
+
+  max-width:16ch;
+
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.unity-mark{
+  width:70px;
+  height:70px;
+
+  margin:36px auto;
+
+  position:relative;
+}
+
+.unity-mark svg{
+  width:100%;
+  height:100%;
+}
+
+.unity p.lede{
+  max-width:56ch;
+
+  margin:0 auto;
+
+  color:var(--grey);
+
+  font-size:1rem;
+}
+
+.unity-split{
+  margin-top:56px;
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:1px;
+
+  background:var(--line);
+
+  border-radius:14px;
+
+  overflow:hidden;
+
+  text-align:left;
+}
+
+.unity-half{
+  background:var(--charcoal);
+
+  padding:32px 30px;
+}
+
+.unity-half .eyebrow{
+  display:block;
+
+  text-align:left;
+
+  margin-bottom:10px;
+}
+
+.unity-half p{
+  color:var(--grey);
+
+  font-size:.92rem;
+}
+
+.unity-half.d1{
+  border-left:2px solid var(--cyan);
+}
+
+.unity-half.d2{
+  border-left:2px solid var(--violet);
+}
+
+
+/* ============================================================
+   FORMS
+============================================================ */
+
+.form-grid{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:16px;
+}
+
+.field{
+  display:flex;
+
+  flex-direction:column;
+
+  gap:8px;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+.field label{
+  font-family:var(--font-mono);
+
+  font-size:.68rem;
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+  color:var(--grey);
+}
+
+.field input,
+.field select,
+.field textarea{
+  background:rgba(255,255,255,.03);
+
+  border:1px solid var(--line);
+
+  border-radius:10px;
+
+  padding:13px 14px;
+
+  color:var(--white);
+
+  font-size:.9rem;
+
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder{
+  color:var(--grey-dim);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:var(--accent,var(--cyan));
+
+  background:rgba(255,255,255,.05);
+
+  outline:none;
+}
+
+.field textarea{
+  resize:vertical;
+
+  min-height:110px;
+}
+
+.form-note{
+  margin-top:16px;
+
+  font-family:var(--font-mono);
+
+  font-size:.72rem;
+
+  color:var(--grey-dim);
+}
+
+.form-status{
+  margin-top:14px;
+
+  font-size:.85rem;
+
+  color:var(--accent,var(--cyan));
+
+  display:none;
+}
+
+.form-status.show{
+  display:block;
+}
+
+
+/* ============================================================
+   CONTACT
+============================================================ */
+
+.contact-meta{
+  margin-top:44px;
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:18px;
+}
+
+.contact-meta .cm-item{
+  border:1px solid var(--line);
+
+  border-radius:12px;
+
+  padding:18px;
+}
+
+.contact-meta .eyebrow{
+  margin-bottom:8px;
+
+  display:block;
+}
+
+.contact-meta span{
+  font-size:.9rem;
+
+  color:var(--white);
+}
+
+
+/* ============================================================
+   SOCIAL
+============================================================ */
+
+.social-row{
+  margin-top:26px;
+
+  display:flex;
+
+  gap:14px;
+}
+
+.social-row a{
+  width:38px;
+  height:38px;
+
+  border:1px solid var(--line);
+
+  border-radius:10px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  color:var(--grey);
+
+  transition:all var(--dur-fast) var(--ease);
+}
+
+.social-row a:hover{
+  color:var(--white);
+
+  border-color:var(--accent,var(--cyan));
+
+  transform:translateY(-3px);
+}
+
+.social-row svg{
+  width:16px;
+  height:16px;
+}
+
+
+/* ============================================================
+   ADVANCED BOOKING AREA
+============================================================ */
+
+.booking-actions{
+  width:100%;
+
+  margin:42px auto 0;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:18px;
+
+  position:relative;
+
+  text-align:center;
+}
+
+
+/* Ambient glow */
+
+.booking-actions::before{
+  content:"";
+
+  position:absolute;
+
+  width:360px;
+  height:150px;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(76,224,232,.12),
+      rgba(139,124,255,.07),
+      transparent 70%
+    );
+
+  filter:blur(24px);
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+
+/* Label */
+
+.booking-actions-label{
+  width:100%;
+
+  margin-bottom:2px;
+
+  font-family:var(--font-mono);
+
+  font-size:.68rem;
+
+  letter-spacing:.16em;
+
+  text-transform:uppercase;
+
+  color:var(--grey-dim);
+
+  text-align:center;
+}
+
+.booking-actions-label::before{
+  content:"";
+
+  display:inline-block;
+
+  width:6px;
+  height:6px;
+
+  margin-right:9px;
+
+  border-radius:50%;
+
+  background:var(--cyan);
+
+  box-shadow:
+    0 0 10px
+    rgba(76,224,232,.7);
+
+  animation:contactPulse 2s ease-in-out infinite;
+}
+
+@keyframes contactPulse{
+
+  0%,
+  100%{
+    opacity:.45;
+
+    transform:scale(.8);
+  }
+
+  50%{
+    opacity:1;
+
+    transform:scale(1.15);
+  }
+
+}
+
+
+/* Base button */
+
+.booking-actions .btn{
+  position:relative;
+
+  min-width:220px;
+
+  min-height:58px;
+
+  padding:15px 25px;
+
+  border-radius:14px;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:10px;
+
+  font-family:var(--font-body);
+
+  font-size:.86rem;
+
+  font-weight:600;
+
+  letter-spacing:.01em;
+
+  overflow:hidden;
+
+  isolation:isolate;
+
+  transition:
+    transform .45s var(--ease),
+    box-shadow .45s var(--ease),
+    border-color .45s var(--ease),
+    background .45s var(--ease);
+}
+
+
+/* Shine */
+
+.booking-actions .btn::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+
+  left:-120%;
+
+  width:80%;
+
+  height:100%;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent,
+      rgba(255,255,255,.18),
+      transparent
+    );
+
+  transform:skewX(-20deg);
+
+  transition:left .8s var(--ease);
+
+  pointer-events:none;
+}
+
+.booking-actions .btn:hover::before{
+  left:140%;
+}
+
+
+/* Icons */
+
+.booking-actions svg{
+  width:19px;
+  height:19px;
+
+  flex:none;
+
+  transition:
+    transform .4s var(--ease),
+    filter .4s var(--ease);
+}
+
+.booking-actions .btn:hover svg{
+  transform:scale(1.12);
+}
+
+
+/* ============================================================
+   WHATSAPP BUTTON
+============================================================ */
+
+.booking-actions .btn-whatsapp{
+  border:1px solid rgba(37,211,102,.40);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(37,211,102,.16),
+      rgba(37,211,102,.05)
+    );
+
+  box-shadow:
+    0 10px 35px -20px rgba(37,211,102,.7),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.booking-actions .btn-whatsapp:hover{
+  transform:translateY(-5px);
+
+  border-color:rgba(37,211,102,.75);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(37,211,102,.24),
+      rgba(37,211,102,.08)
+    );
+
+  box-shadow:
+    0 20px 45px -18px rgba(37,211,102,.65),
+    0 0 25px rgba(37,211,102,.10);
+}
+
+.booking-actions .btn-whatsapp svg{
+  color:#25D366;
+}
+
+.booking-actions .btn-whatsapp:hover svg{
+  filter:
+    drop-shadow(
+      0 0 7px
+      rgba(37,211,102,.55)
+    );
+}
+
+
+/* ============================================================
+   EMAIL BUTTON
+============================================================ */
+
+.booking-actions .btn-email{
+  border:1px solid rgba(255,255,255,.16);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.065),
+      rgba(255,255,255,.025)
+    );
+
+  box-shadow:
+    0 10px 35px -22px rgba(255,255,255,.35),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.booking-actions .btn-email:hover{
+  transform:translateY(-5px);
+
+  border-color:rgba(139,124,255,.65);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(139,124,255,.14),
+      rgba(255,255,255,.04)
+    );
+
+  box-shadow:
+    0 20px 45px -18px rgba(139,124,255,.5),
+    0 0 25px rgba(139,124,255,.08);
+}
+
+.booking-actions .btn-email svg{
+  color:var(--violet);
+}
+
+.booking-actions .btn-email:hover svg{
+  filter:
+    drop-shadow(
+      0 0 7px
+      rgba(139,124,255,.55)
+    );
+}
+
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+footer{
+  padding:50px 0;
+
+  border-top:1px solid var(--line);
+
+  text-align:center;
+}
+
+footer p{
+  font-family:var(--font-mono);
+
+  font-size:.7rem;
+
+  color:var(--grey-dim);
+
+  letter-spacing:.04em;
+}
+
+footer .back-top{
+  margin-top:14px;
+
+  display:inline-block;
+
+  color:var(--grey);
+
+  font-size:.78rem;
+}
+
+footer .back-top:hover{
+  color:var(--white);
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:900px){
+
+  .nav{
+    top:14px;
+
+    width:calc(100% - 24px);
+
+    padding:8px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .nav-logo{
+    padding:6px 8px;
+
+    font-size:.66rem;
+  }
+
+  .nav-switch{
+    font-size:.62rem;
+
+    padding:7px 10px;
+  }
+
+  .grid-3{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .portfolio-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:760px){
+
+  .choice-grid{
+    grid-template-columns:1fr;
+  }
+
+  .testimonial-track{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .unity-split{
+    grid-template-columns:1fr;
+  }
+
+  .contact-meta{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:640px){
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .grid-3,
+  .grid-2{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:620px){
+
+  .portfolio-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:560px){
+
+  .booking-actions{
+    flex-direction:column;
+
+    gap:12px;
+
+    margin-top:34px;
+  }
+
+  .booking-actions .btn{
+    width:min(100%,340px);
+
+    min-height:54px;
+  }
+
+  .booking-actions::before{
+    width:260px;
+
+    height:180px;
+  }
+
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media(prefers-reduced-motion:reduce){
+
+  .booking-actions .btn,
+  .booking-actions svg{
+    transition:none;
+  }
+
+  .booking-actions .btn::before{
+    display:none;
+  }
+
+  .booking-actions-label::before{
+    animation:none;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- ============================================================
+     LOADER
+============================================================ -->
+
+<div id="loader" aria-hidden="true">
+
+  <div class="loader-mark">
+
+    <svg viewBox="0 0 48 48">
+      <path d="M24 6c-7 0-11 6-11 13 0 9 4 12 4 19 0 2 2 3 3 1 1-3 2-6 4-6s3 3 4 6c1 2 3 1 3-1 0-7 4-10 4-19 0-7-4-13-11-13Z"/>
+    </svg>
+
+  </div>
+
+  <span class="loader-label">
+    Loading experience
+  </span>
+
+</div>
+
+
+<div id="transition-veil"></div>
+
+<div class="backdrop"></div>
+
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+
+<nav class="nav" id="mainNav" style="display:none;">
+
+  <span class="nav-logo">
+    OBAID UR RAHMAN
+  </span>
+
+  <div class="nav-links" id="navLinks"></div>
+
+  <button
+    class="nav-switch"
+    id="switchBtn"
+    type="button"
+  >
+    ← Back to Portfolios
+  </button>
+
+</nav>
+
+
+<!-- ============================================================
+     LANDING
+============================================================ -->
+
+<main id="landing">
+
+  <p class="eyebrow" style="margin-bottom:18px;">
+    Personal Brand
+  </p>
+
+  <h1 class="landing-name">
+    Obaid ur Rahman
+  </h1>
+
+  <p class="landing-sub">
+    Dentist
+    <span class="dot">•</span>
+    Professional Website Designer
+  </p>
+
+
+  <div class="choice-grid">
+
+
+    <!-- DENTAL -->
+
+    <button
+      class="choice-card"
+      data-world="dental"
+      aria-label="Explore My Dental Practice"
+    >
+
+      <div class="choice-icon">
+
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+
+          <path d="M24 8c-7.5 0-12 6-12 14 0 9.5 4.3 13 4.3 20.5 0 2.3 2.3 3.4 3.4 1.1 1.1-3.4 2.3-6.8 4.3-6.8s3.2 3.4 4.3 6.8c1.1 2.3 3.4 1.1 3.4-1.1 0-7.5 4.3-11 4.3-20.5 0-8-4.5-14-12-14Z"/>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        Card 01
+      </h3>
+
+      <p class="choice-tags">
+        Clinical Care • Dentistry • Patient Experience
+      </p>
+
+      <span class="choice-enter">
+        Explore My Dental Practice
+        <span class="arrow"></span>
+      </span>
+
+    </button>
+
+
+    <!-- DESIGNER -->
+
+    <button
+      class="choice-card"
+      data-world="designer"
+      aria-label="Explore My Design Studio"
+    >
+
+      <div class="choice-icon">
+
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+
+          <path d="M17 14 7 24l10 10M31 14l10 10-10 10M27 10 21 38"/>
+
+        </svg>
+
+      </div>
+
+      <h3>
+        Card 02
+      </h3>
+
+      <p class="choice-tags">
+        Web Design • Development • Digital Experiences
+      </p>
+
+      <span class="choice-enter">
+        Explore My Design Studio
+        <span class="arrow"></span>
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <p class="landing-foot">
+    Two disciplines — one vision
+  </p>
+
+</main>
+
+
+<!-- ============================================================
+     DENTAL WORLD
+============================================================ -->
+
+<div class="world" id="world-dental">
+
+
+  <!-- HERO -->
+
+  <section class="hero" id="dental-home">
+
+    <div class="container hero-grid">
+
+      <div class="hero-copy reveal">
+
+        <span class="eyebrow">
+          Dental Professional
+        </span>
+
+        <h1>
+          Obaid ur Rahman
+        </h1>
+
+        <p class="role-line">
+          Dentist · Dental Professional
+        </p>
+
+        <p class="lede">
+          I practice dentistry with a simple belief at the centre of it:
+          care should be precise, honest, and calm. Every patient interaction —
+          from the first consultation to the final follow-up — is an opportunity
+          to combine clinical discipline with genuine attention to comfort and communication.
+        </p>
+
+        <p
+          class="lede"
+          style="margin-top:14px;"
+        >
+          [Add Degree] · [4 years of Experience] ·
+          [Had Been worked in 8 Clinics and 1 Hospital]
+        </p>
+
+        <div class="hero-cta">
+
+          <a
+            href="#dental-contact"
+            class="btn btn-primary"
+          >
+            Book a Consultation
+          </a>
+
+          <a
+            href="#dental-services"
+            class="btn btn-ghost"
+          >
+            Explore Clinical Services
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section
+    class="section"
+    id="dental-about"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          03 / About
+        </span>
+
+        <h2>
+          A dentistry practice built on precision and trust
+        </h2>
+
+        <p>
+          My approach is patient-centred: careful diagnosis,
+          clear communication, and treatment planned around
+          comfort as much as outcome.
+        </p>
+
+      </div>
+
+
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Education
+          </span>
+
+          <h4>
+            Dentistry/Orthodontist/Aesthetician
+          </h4>
+
+          <p class="t-meta">
+            CCK2018/HSA2023 
+          </p
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Experienced in 8 Clinics and 1 Hospital
+          </span>
+
+          <h4>
+            Smile dental Center/Pak dental clinic/Dentology/Ayeza khan Dental clinic/Rawak Dental Hospital
+          </h4>
+
+          <p class="t-meta">
+            Ambassador of Umeed Foundation 3/2025
+          </p>
+
+          <p>
+            internship at pims and polyclinic
+          </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Certifications
+          </span>
+
+          <h4>
+            Certification in Digital Dentistry/International Seminar on Public Health
+          </h4>
+
+          <p>
+            attended more than 10 workshops.
+          </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Philosophy
+          </span>
+
+          <h4>
+            Patient-first, evidence-based dentistry
+          </h4>
+
+          <p class="t-meta">
+            Ongoing
+          </p>
+
+          <p>
+            Continuous learning, ethical practice,
+            and a calm, transparent chairside manner
+            guide every treatment plan.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section
+    class="section"
+    id="dental-services"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          04 / Clinical Services
+        </span>
+
+        <h2>
+          Comprehensive dental care
+        </h2>
+
+        <p>
+          An overview of clinical services.
+          Individual entries are easy to edit,
+          remove, or expand.
+        </p>
+
+      </div>
+
+      <div
+        class="grid-3"
+        id="dentalServicesGrid"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXPERIENCE -->
+
+  <section
+    class="section"
+    id="dental-experience"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          05 / Experience
+        </span>
+
+        <h2>
+          Clinical experience timeline
+        </h2>
+
+        <p>
+          A structured view of training and development.
+        </p>
+
+      </div>
+
+
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Internship
+          </span>
+
+          <h4>
+            Pims hospital 
+          </h4>
+
+          <p class="t-meta">
+            2/2024-8/2024
+          </p>
+
+          <p>
+            I initially worked as a assistant with time and passage became a specialist
+          </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            i have a training period of 1 year which extantded to 
+			1 year more that mean i have 2 years of clnical experience
+          </span>
+
+          <h4>
+            I have learned Digital Dentistry that enhances my skill to work 
+			on AI  to use softwares like exocam and camcad. Moreover i do have 
+			expertise in Aesthetics and Cosmetlogy
+          </h4>
+
+          <p>
+            I have observed all the major and minor procedures during my training and also 
+			exercised these procedures 
+          </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Patient Care
+          </span>
+
+          <h4>
+            I have been as a Assistant as a doctor
+          </h4>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span class="t-label">
+            Professional Development
+          </span>
+
+          <h4>
+            I have well Communication with my patients i make them satisfying with my work
+			and also allow them to give me a feed back because i am in touch with my patients personally
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- REVIEWS -->
+
+  <section
+    class="section"
+    id="dental-reviews"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          06 / Patient Reviews
+        </span>
+
+        <h2>
+          What patients say
+        </h2>
+
+      </div>
+
+      <div
+        class="testimonial-track reveal"
+        id="dentalTestimonials"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section
+    class="section"
+    id="dental-contact"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          08 / Appointment
+        </span>
+
+        <h2>
+          Request an appointment
+        </h2>
+
+        <p>
+          Fill in your details and preferred time.
+        </p>
+
+      </div>
+
+
+      <form
+        class="reveal"
+        id="dentalForm"
+        onsubmit="event.preventDefault(); document.getElementById('dentalStatus').classList.add('show');"
+      >
+
+        <div class="form-grid">
+
+          <div class="field">
+
+            <label for="pName">
+              Patient Name
+            </label>
+
+            <input
+              id="pName"
+              type="text"
+              placeholder="Full name"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="pPhone">
+              Phone
+            </label>
+
+            <input
+              id="pPhone"
+              type="tel"
+              placeholder="+92 3XX XXXXXXX"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="pEmail">
+              Email
+            </label>
+
+            <input
+              id="pEmail"
+              type="email"
+              placeholder="you@email.com"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="pDate">
+              Preferred Date
+            </label>
+
+            <input
+              id="pDate"
+              type="date"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="pTime">
+              Preferred Time
+            </label>
+
+            <input
+              id="pTime"
+              type="time"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="pService">
+              Service Required
+            </label>
+
+            <select id="pService">
+
+              <option>
+                Dental Consultation
+              </option>
+
+              <option>
+                Scaling & Polishing
+              </option>
+
+              <option>
+                Fillings / Restorations
+              </option>
+
+              <option>
+                Root Canal Treatment
+              </option>
+
+              <option>
+                Cosmetic Dentistry
+              </option>
+
+              <option>
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="field full">
+
+            <label for="pMsg">
+              Message
+            </label>
+
+            <textarea
+              id="pMsg"
+              placeholder="Tell me a little about your concern..."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+
+        <button
+          class="btn btn-primary"
+          style="margin-top:22px;"
+          type="submit"
+        >
+          Request Appointment
+        </button>
+
+
+        <p
+          class="form-status"
+          id="dentalStatus"
+        >
+          Thank you — please use WhatsApp or email below
+          to complete your booking.
+        </p>
+
+      </form>
+
+
+      <div class="contact-meta reveal">
+
+        <div class="cm-item">
+
+          <span class="eyebrow">
+            Phone
+          </span>
+
+          <a href="tel:+923169517248">
+            +92 316 9517248
+          </a>
+
+        </div>
+
+
+        <div class="cm-item">
+
+          <span class="eyebrow">
+            Email
+          </span>
+
+          <a href="mailto:obaid16206@gmail.com">
+            obaid16206@gmail.com
+          </a>
+
+        </div>
+
+
+        <div class="cm-item">
+
+          <span class="eyebrow">
+            Location
+          </span>
+
+          <span>
+            Pakistan
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- ADVANCED BOOKING BUTTONS -->
+
+      <div class="booking-actions reveal">
+
+        <p class="booking-actions-label">
+          Choose how you'd like to connect
+        </p>
+
+
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/923169517248?text=Hello%20Obaid%2C%20I%20would%20like%20to%20book%20a%20consultation."
+          target="_blank"
+          rel="noopener"
+          aria-label="Book a consultation on WhatsApp"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+
+            <path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/>
+
+            <path d="M8.5 9.2c.3 1.5 1.8 3.3 3.2 4 .5.2 1-.1 1.4-.5l.6-.7"/>
+
+          </svg>
+
+          Book via WhatsApp
+
+        </a>
+
+
+        <a
+          class="btn btn-email"
+          href="mailto:obaid16206@gmail.com?subject=Consultation%20Booking&body=Hello%20Obaid%2C%0A%0AI%20would%20like%20to%20book%20a%20consultation.%0A%0AName%3A%20%0APreferred%20date%2Ftime%3A%20%0AConsultation%20topic%3A%20"
+          aria-label="Book a consultation by email"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+
+            <rect
+              x="3"
+              y="5"
+              width="18"
+              height="14"
+              rx="2"
+            />
+
+            <path d="m4 7 8 6 8-6"/>
+
+          </svg>
+
+          Book via Email
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- UNITY -->
+
+  <section
+    class="unity reveal"
+    id="dental-unity"
+  ></section>
+
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        © 2026 Obaid ur Rahman — Dental Practice
+      </p>
+
+      <a
+        href="#dental-home"
+        class="back-top"
+      >
+        Back to top ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+</div>
+
+
+<!-- ============================================================
+     DESIGNER WORLD
+============================================================ -->
+
+<div class="world" id="world-designer">
+
+
+  <!-- HERO -->
+
+  <section
+    class="hero"
+    id="designer-home"
+  >
+
+    <div class="container hero-grid">
+
+      <div class="hero-copy reveal">
+
+        <span class="eyebrow">
+          Digital Creative
+        </span>
+
+        <h1>
+          Obaid ur Rahman
+        </h1>
+
+        <p class="role-line">
+          Professional Website Designer & Developer
+        </p>
+
+        <p class="lede">
+          I design and build websites independently —
+          interfaces that are fast, clear, and considered.
+          My focus sits at the intersection of UI/UX,
+          responsive front-end development, and professional branding.
+        </p>
+
+        <div class="hero-cta">
+
+          <a
+            href="#designer-portfolio"
+            class="btn btn-primary"
+          >
+            View Portfolio
+          </a>
+
+          <a
+            href="#designer-contact"
+            class="btn btn-ghost"
+          >
+            Start a Project
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section
+    class="section"
+    id="designer-about"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          10 / About
+        </span>
+
+        <h2>
+          Interfaces built with intention
+        </h2>
+
+        <p>
+          Independent design and development,
+          with emphasis on usability,
+          performance, and visual identity.
+        </p>
+
+      </div>
+
+
+      <div class="grid-3 reveal">
+
+        <div class="card">
+
+          <div class="card-icon">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+
+              <rect
+                x="3"
+                y="4"
+                width="18"
+                height="14"
+                rx="2"
+              />
+
+              <path d="M3 9h18M8 4v14"/>
+
+            </svg>
+
+          </div>
+
+          <h4>
+            UI / UX
+          </h4>
+
+          <p>
+            Interfaces designed around clarity,
+            hierarchy, and usability.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-icon">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+
+              <path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 6l-4 12"/>
+
+            </svg>
+
+          </div>
+
+          <h4>
+            Front-End Development
+          </h4>
+
+          <p>
+            Clean, responsive, semantic code
+            across modern devices.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-icon">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+
+              <circle
+                cx="12"
+                cy="12"
+                r="8"
+              />
+
+              <path d="M12 8v4l3 2"/>
+
+            </svg>
+
+          </div>
+
+          <h4>
+            Branding & Performance
+          </h4>
+
+          <p>
+            Professional branding paired
+            with performant builds.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section
+    class="section"
+    id="designer-services"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          12 / Services
+        </span>
+
+        <h2>
+          What I build
+        </h2>
+
+      </div>
+
+      <div
+        class="grid-3"
+        id="designerServicesGrid"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TECHNOLOGIES -->
+
+  <section
+    class="section"
+    id="designer-skills"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          13 / Technologies
+        </span>
+
+        <h2>
+          Tools & technologies
+        </h2>
+
+      </div>
+
+
+      <div
+        class="tech-cloud reveal"
+        id="techCloud"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DESIGNER CONTACT -->
+
+  <section
+    class="section"
+    id="designer-contact"
+  >
+
+    <div class="container">
+
+      <div class="section-head reveal">
+
+        <span class="eyebrow">
+          Contact
+        </span>
+
+        <h2>
+          Start a project
+        </h2>
+
+        <p>
+          Tell me about what you're building.
+        </p>
+
+      </div>
+
+
+      <form
+        class="reveal"
+        id="designerForm"
+        onsubmit="event.preventDefault(); document.getElementById('designerStatus').classList.add('show');"
+      >
+
+        <div class="form-grid">
+
+          <div class="field">
+
+            <label for="dName">
+              Name
+            </label>
+
+            <input
+              id="dName"
+              type="text"
+              placeholder="Full name"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="dEmail">
+              Email
+            </label>
+
+            <input
+              id="dEmail"
+              type="email"
+              placeholder="you@email.com"
+              required
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="dBudget">
+              Project Type
+            </label>
+
+            <select id="dBudget">
+
+              <option>
+                Business Website
+              </option>
+
+              <option>
+                Portfolio Website
+              </option>
+
+              <option>
+                Landing Page
+              </option>
+
+              <option>
+                UI/UX Design
+              </option>
+
+              <option>
+                Website Redesign
+              </option>
+
+              <option>
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="dLink">
+              Reference / Existing Site
+            </label>
+
+            <input
+              id="dLink"
+              type="text"
+              placeholder="Optional link"
+            >
+
+          </div>
+
+
+          <div class="field full">
+
+            <label for="dMsg">
+              Project Details
+            </label>
+
+            <textarea
+              id="dMsg"
+              placeholder="Describe your project, goals, and timeline..."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+
+        <button
+          class="btn btn-primary"
+          style="margin-top:22px;"
+          type="submit"
+        >
+          Send Message
+        </button>
+
+
+        <p
+          class="form-status"
+          id="designerStatus"
+        >
+          For direct consultation booking,
+          use WhatsApp or email below.
+        </p>
+
+      </form>
+
+
+      <div class="contact-meta reveal">
+
+        <div class="cm-item">
+
+          <span class="eyebrow">
+            Email
+          </span>
+
+          <a href="mailto:obaid16206@gmail.com">
+            obaid16206@gmail.com
+          </a>
+
+        </div>
+
+
+        <div class="cm-item">
+
+          <span class="eyebrow">
+            Location
+          </span>
+
+          <span>
+            Pakistan · Available remotely
+          </span>
+
+        </div>
+
+
+        <div class="cm-item">
+
+          <span class="eyebrow">
+            Response Time
+          </span>
+
+          <span>
+            Reply within 24 hours
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- ADVANCED DESIGNER CONTACT BUTTONS -->
+
+      <div class="booking-actions reveal">
+
+        <p class="booking-actions-label">
+          Choose how you'd like to connect
+        </p>
+
+
+        <a
+          class="btn btn-whatsapp"
+          href="https://wa.me/923169517248?text=Hello%20Obaid%2C%20I%20would%20like%20to%20discuss%20a%20project."
+          target="_blank"
+          rel="noopener"
+          aria-label="Contact Obaid on WhatsApp"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+
+            <path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/>
+
+            <path d="M8.5 9.2c.3 1.5 1.8 3.3 3.2 4 .5.2 1-.1 1.4-.5l.6-.7"/>
+
+          </svg>
+
+          Contact on WhatsApp
+
+        </a>
+
+
+        <a
+          class="btn btn-email"
+          href="mailto:obaid16206@gmail.com?subject=Website%20Project%20Inquiry&body=Hello%20Obaid%2C%0A%0AI%20would%20like%20to%20discuss%20a%20website%20project.%0A%0AName%3A%20%0AProject%20Type%3A%20%0AProject%20Details%3A%20"
+          aria-label="Contact Obaid by email"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+
+            <rect
+              x="3"
+              y="5"
+              width="18"
+              height="14"
+              rx="2"
+            />
+
+            <path d="m4 7 8 6 8-6"/>
+
+          </svg>
+
+          Contact by Email
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- UNITY -->
+
+  <section
+    class="unity reveal"
+    id="designer-unity"
+  ></section>
+
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        © 2026 Obaid ur Rahman — Design Studio
+      </p>
+
+      <a
+        href="#designer-home"
+        class="back-top"
+      >
+        Back to top ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+
+<script>
+
+(function(){
+
+"use strict";
+
+
+/* ============================================================
+   DATA
+============================================================ */
+
+var dentalServices=[
+
+[
+"Comprehensive Dental Examination",
+"A full assessment of oral health, including teeth, gums, and bite."
+],
+
+[
+"Dental Consultation",
+"One-on-one discussion of concerns, symptoms, and treatment options."
+],
+
+[
+"Scaling & Polishing",
+"Professional cleaning to remove plaque, tartar, and surface stains."
+],
+
+[
+"Preventive Dentistry",
+"Guidance and treatment aimed at avoiding decay and gum disease."
+],
+
+[
+"Dental Fillings",
+"Restoring teeth affected by decay using tooth-coloured materials."
+],
+
+[
+"Composite Restorations",
+"Aesthetic, minimally invasive repair of chipped or damaged teeth."
+],
+
+[
+"Dental Caries Management",
+"Diagnosis and treatment planning for tooth decay."
+],
+
+[
+"Root Canal Treatment",
+"Treating infected or inflamed pulp to save a natural tooth."
+],
+
+[
+"Crown & Bridge",
+"Restoring or replacing damaged and missing teeth."
+],
+
+[
+"Veneers",
+"Thin custom shells that improve the appearance of front teeth."
+],
+
+[
+"Teeth Whitening",
+"Professional brightening for a noticeably whiter smile."
+],
+
+[
+"Cosmetic Dentistry",
+"Aesthetic improvements tailored to each patient's smile goals."
+],
+
+[
+"Pediatric Dental Care",
+"Gentle, age-appropriate dental care for younger patients."
+],
+
+[
+"Gum / Periodontal Care",
+"Assessment and treatment of gum health and disease."
+],
+
+[
+"Tooth Extraction",
+"Safe removal of teeth that cannot be restored."
+],
+
+[
+"Wisdom Tooth Consultation",
+"Evaluation and guidance for wisdom teeth."
+],
+
+[
+"Prosthodontic Services",
+"Replacement of missing teeth with dentures or fixed prosthetics."
+],
+
+[
+"Orthodontic Consultation",
+"Initial assessment and referral guidance for alignment concerns."
+],
+
+[
+"Oral Hygiene Guidance",
+"Personalised advice for maintaining long-term oral health."
+],
+
+[
+"Smile Design",
+"Planning aesthetic improvements across the whole smile."
+],
+
+[
+"Emergency Dental Care",
+"Prompt attention for urgent dental pain or trauma."
+]
+
+];
+
+
+var dentalToothIcon=
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">'+
+'<path d="M12 3c-3.5 0-5.5 3-5.5 6.5 0 4.5 2 6 2 9.5 0 1 1.5 1.5 1.5.5.5-1.5 1-3 2-3s1.5 1.5 2 3c0 1 1.5.5 1.5-.5 0-3.5 2-5 2-9.5C17.5 6 15.5 3 12 3Z"/>'+
+'</svg>';
+
+
+var dentalTestimonials=[
+
+[
+"Asfandyar",
+"The whole visit felt calm and well explained — I knew exactly what was happening at every step."
+],
+
+[
+"Sufyan",
+"Really appreciated how patiently everything was explained before any treatment started."
+],
+
+[
+"[Patient Name]",
+"Comfortable environment, clear communication, and a genuinely gentle approach."
+],
+
+[
+"[Patient Name]",
+"Professional from start to finish — appointment scheduling was easy and the care was excellent."
+]
+
+];
+
+
+var designerServices=[
+
+[
+"Custom Website Design",
+"Bespoke design systems tailored to a brand."
+],
+
+[
+"Business Websites",
+"Professional sites that communicate credibility and clarity."
+],
+
+[
+"Portfolio Websites",
+"Showcasing work with strong visual hierarchy."
+],
+
+[
+"Landing Pages",
+"Focused, conversion-minded single-page experiences."
+],
+
+[
+"UI/UX Design",
+"Interfaces designed around real user flows."
+],
+
+[
+"Responsive Web Design",
+"Layouts that adapt across every screen size."
+],
+
+[
+"Front-End Development",
+"Clean, semantic, performant code."
+],
+
+[
+"Website Redesign",
+"Modernising an existing site's design and structure."
+],
+
+[
+"Personal Branding Websites",
+"A digital identity built around an individual's work."
+],
+
+[
+"Clinic / Healthcare Websites",
+"Professional trust-building sites for medical practices."
+],
+
+[
+"E-commerce Interfaces",
+"Interfaces designed for clear purchasing."
+],
+
+[
+"Interactive Websites",
+"Motion and interaction used with purpose."
+]
+
+];
+
+
+var codeIcon=
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">'+
+'<path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 6l-4 12"/>'+
+'</svg>';
+
+
+var designerProjects=[
+
+[
+"[Add Project Name]",
+"Websites",
+"HTML · CSS · JS",
+"Demo",
+"[Add short description of the project.]"
+],
+
+[
+"[Add Project Name]",
+"UI/UX",
+"Figma",
+"Demo",
+"[Add short description of the project.]"
+],
+
+[
+"[Add Project Name]",
+"Business",
+"React · Node.js",
+"Demo",
+"[Add short description of the project.]"
+],
+
+[
+"[Add Project Name]",
+"Healthcare",
+"HTML · CSS · JS",
+"Demo",
+"[Add short description of the project.]"
+],
+
+[
+"[Add Project Name]",
+"Creative",
+"JavaScript",
+"Demo",
+"[Add short description of the project.]"
+],
+
+[
+"[Add Project Name]",
+"Websites",
+"React",
+"Demo",
+"[Add short description of the project.]"
+]
+
+];
+
+
+var techList=[
+
+"HTML5",
+"CSS3",
+"JavaScript",
+"React",
+"Node.js",
+"UI/UX",
+"Figma",
+"Responsive Design",
+"Git / GitHub"
+
+];
+
+
+/* ============================================================
+   RENDER CARDS
+============================================================ */
+
+function renderCards(
+targetId,
+items,
+icon,
+accent
+){
+
+var el=document.getElementById(targetId);
+
+if(!el)return;
+
+var html="";
+
+items.forEach(function(item){
+
+html+=
+'<div class="card reveal" style="--accent:'+accent+'">'+
+
+'<div class="card-icon">'+
+icon+
+'</div>'+
+
+'<h4>'+
+item[0]+
+'</h4>'+
+
+'<p>'+
+item[1]+
+'</p>'+
+
+'<span class="learn">'+
+'Learn More →'+
+'</span>'+
+
+'</div>';
+
+});
+
+el.innerHTML=html;
+
+}
+
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+
+function renderTestimonials(
+targetId,
+items,
+accent
+){
+
+var el=document.getElementById(targetId);
+
+if(!el)return;
+
+var html="";
+
+items.forEach(function(item){
+
+html+=
+
+'<div class="testimonial reveal" style="--accent:'+accent+'">'+
+
+'<div class="stars">'+
+'★★★★★ '+
+'<span style="color:var(--grey);font-family:var(--font-mono);font-size:.7rem;">5.0</span>'+
+'</div>'+
+
+'<p>"'+
+item[1]+
+'"</p>'+
+
+'<p class="who">— '+
+item[0]+
+'</p>'+
+
+'</div>';
+
+});
+
+el.innerHTML=html;
+
+}
+
+
+/* ============================================================
+   GALLERY
+============================================================ */
+
+function renderGallery(
+items,
+accent,
+filter
+){
+
+var el=document.getElementById(
+'designerGallery'
+);
+
+if(!el)return;
+
+var html="";
+
+var visible=0;
+
+items.forEach(function(item,index){
+
+if(
+filter &&
+filter!=="All" &&
+item[1]!==filter
+)return;
+
+visible++;
+
+html+=
+
+'<article class="portfolio-project reveal is-visible" style="--accent:'+accent+'">'+
+
+'<span class="project-number">'+
+'Project '+
+String(index+1).padStart(2,'0')+
+'</span>'+
+
+'<h4>'+
+item[0]+
+'</h4>'+
+
+'<p class="tech">'+
+item[2]+
+' · '+
+item[3]+
+'</p>'+
+
+'<p>'+
+item[4]+
+'</p>'+
+
+'<span class="view">'+
+'Project Details →'+
+'</span>'+
+
+'</article>';
+
+});
+
+if(!visible){
+
+html=
+'<div class="portfolio-empty">'+
+'No projects are currently listed in this category.'+
+'</div>';
+
+}
+
+el.innerHTML=html;
+
+}
+
+
+/* ============================================================
+   FILTERS
+============================================================ */
+
+function renderFilters(){
+
+var cats=[
+
+"All",
+"Websites",
+"UI/UX",
+"Business",
+"Healthcare",
+"Creative"
+
+];
+
+var el=document.getElementById(
+'filterRow'
+);
+
+if(!el)return;
+
+var html="";
+
+cats.forEach(function(c,i){
+
+html+=
+
+'<button class="filter-pill'+
+(i===0?' active':'')+
+'" data-filter="'+c+'">'+
+c+
+'</button>';
+
+});
+
+el.innerHTML=html;
+
+el.querySelectorAll(
+'.filter-pill'
+).forEach(function(btn){
+
+btn.addEventListener(
+'click',
+function(){
+
+el.querySelectorAll(
+'.filter-pill'
+).forEach(function(b){
+
+b.classList.remove('active');
+
+});
+
+btn.classList.add('active');
+
+renderGallery(
+designerProjects,
+'var(--violet)',
+btn.dataset.filter
+);
+
+});
+
+});
+
+}
+
+
+/* ============================================================
+   TECHNOLOGIES
+============================================================ */
+
+function renderTech(){
+
+var el=document.getElementById(
+'techCloud'
+);
+
+if(!el)return;
+
+var html="";
+
+techList.forEach(function(t){
+
+html+=
+'<span class="tech-chip">'+
+t+
+'</span>';
+
+});
+
+el.innerHTML=html;
+
+}
+
+
+/* ============================================================
+   UNITY
+============================================================ */
+
+function renderUnity(targetId){
+
+var el=document.getElementById(targetId);
+
+if(!el)return;
+
+el.innerHTML=
+
+'<div class="container">'+
+
+'<span class="eyebrow">'+
+'Personal Brand'+
+'</span>'+
+
+'<h2>'+
+'Two Disciplines. '+
+'<span class="gradient-text">One Vision.</span>'+
+'</h2>'+
+
+'<div class="unity-mark">'+
+
+'<svg viewBox="0 0 70 70" fill="none" stroke-width="1.4">'+
+
+'<path d="M35 10c-8 0-13 6.5-13 15 0 10 5 13.5 5 21.5 0 2.5 2.5 3.7 3.7 1.2 1.2-3.7 2.5-7.4 4.3-7.4s3.1 3.7 4.3 7.4c1.2 2.5 3.7 1.3 3.7-1.2 0-8 5-11.5 5-21.5 0-8.5-5-15-13-15Z" stroke="var(--cyan)"/>'+
+
+'<path d="M27 22 19 35l8 13M43 22l8 13-8 13" stroke="var(--violet)"/>'+
+
+'</svg>'+
+
+'</div>'+
+
+'<p class="lede">'+
+
+'Dentistry represents precision, responsibility, and care for people. Website design represents creativity, technology, and problem-solving. Together, they describe one working method: precise, thoughtful, and human.'+
+
+'</p>'+
+
+'<div class="unity-split">'+
+
+'<div class="unity-half d1">'+
+
+'<span class="eyebrow">Dentistry</span>'+
+
+'<p>Diagnosis, discipline, and genuine attention to comfort — care built on precision and trust.</p>'+
+
+'</div>'+
+
+'<div class="unity-half d2">'+
+
+'<span class="eyebrow">Web Design</span>'+
+
+'<p>Interfaces built with intention — clarity, performance, and a distinct visual identity.</p>'+
+
+'</div>'+
+
+'</div>'+
+
+'</div>';
+
+}
+
+
+/* ============================================================
+   INITIAL RENDER
+============================================================ */
+
+renderCards(
+'dentalServicesGrid',
+dentalServices,
+dentalToothIcon,
+'var(--cyan)'
+);
+
+renderTestimonials(
+'dentalTestimonials',
+dentalTestimonials,
+'var(--cyan)'
+);
+
+renderCards(
+'designerServicesGrid',
+designerServices,
+codeIcon,
+'var(--violet)'
+);
+
+renderFilters();
+
+renderGallery(
+designerProjects,
+'var(--violet)',
+'All'
+);
+
+renderTech();
+
+renderUnity('dental-unity');
+
+renderUnity('designer-unity');
+
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+
+var navConfig={
+
+dental:{
+links:[
+
+["#dental-home","Home"],
+["#dental-about","About"],
+["#dental-experience","Experience"],
+["#dental-services","Services"],
+["#dental-reviews","Reviews"],
+["#dental-contact","Appointment"]
+
+]
+},
+
+designer:{
+links:[
+
+["#designer-home","Home"],
+["#designer-about","About"],
+["#designer-experience","Experience"],
+["#designer-services","Services"],
+["#designer-portfolio","Portfolio"],
+["#designer-skills","Skills"],
+["#designer-contact","Contact"]
+
+]
+}
+
+};
+
+
+function buildNav(world){
+
+var linksEl=
+document.getElementById('navLinks');
+
+if(!linksEl)return;
+
+var html="";
+
+navConfig[world].links.forEach(
+function(l){
+
+html+=
+'<a href="'+
+l[0]+
+'">'+
+l[1]+
+'</a>';
+
+});
+
+linksEl.innerHTML=html;
+
+}
+
+
+/* ============================================================
+   WORLD SWITCHING
+============================================================ */
+
+var body=document.body;
+
+var nav=document.getElementById(
+'mainNav'
+);
+
+
+function enterWorld(world){
+
+body.classList.add(
+'transitioning'
+);
+
+setTimeout(function(){
+
+body.classList.remove(
+'show-dental',
+'show-designer'
+);
+
+body.classList.add(
+'show-'+world
+);
+
+buildNav(world);
+
+nav.style.display='flex';
+
+window.scrollTo(0,0);
+
+initReveal();
+
+},380);
+
+
+setTimeout(function(){
+
+body.classList.remove(
+'transitioning'
+);
+
+},900);
+
+}
+
+
+document.querySelectorAll(
+'.choice-card'
+).forEach(function(card){
+
+card.addEventListener(
+'click',
+function(){
+
+enterWorld(
+card.dataset.world
+);
+
+});
+
+});
+
+
+/* ============================================================
+   BACK TO PORTFOLIO SELECTION
+============================================================ */
+
+document.getElementById(
+'switchBtn'
+).addEventListener(
+'click',
+function(){
+
+body.classList.add(
+'transitioning'
+);
+
+setTimeout(function(){
+
+body.classList.remove(
+'show-dental',
+'show-designer'
+);
+
+nav.style.display='none';
+
+window.scrollTo(0,0);
+
+history.replaceState(
+null,
+'',
+window.location.pathname+
+window.location.search
+);
+
+},380);
+
+
+setTimeout(function(){
+
+body.classList.remove(
+'transitioning'
+);
+
+},900);
+
+});
+
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+
+var observer;
+
+
+function initReveal(){
+
+var els=document.querySelectorAll(
+'.reveal:not(.is-visible)'
+);
+
+
+if(!('IntersectionObserver' in window)){
+
+els.forEach(function(el){
+
+el.classList.add(
+'is-visible'
+);
+
+});
+
+return;
+
+}
+
+
+if(observer){
+
+observer.disconnect();
+
+}
+
+
+observer=new IntersectionObserver(
+function(entries){
+
+entries.forEach(
+function(entry){
+
+if(entry.isIntersecting){
+
+entry.target.classList.add(
+'is-visible'
+);
+
+observer.unobserve(
+entry.target
+);
+
+}
+
+});
+
+},
+{
+threshold:.12,
+rootMargin:'0px 0px -60px 0px'
+}
+);
+
+
+els.forEach(function(el){
+
+observer.observe(el);
+
+});
+
+}
+
+
+/* ============================================================
+   LOADER
+============================================================ */
+
+window.addEventListener(
+'load',
+function(){
+
+setTimeout(function(){
+
+document.getElementById(
+'loader'
+).classList.add(
+'hidden'
+);
+
+},500);
+
+});
+
+
+setTimeout(function(){
+
+document.getElementById(
+'loader'
+).classList.add(
+'hidden'
+);
+
+},2200);
+
+
+initReveal();
+
+
+})();
+
+</script>
+
+</body>
+</html>
+```
